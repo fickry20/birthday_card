@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beranda — Selamat Ulang Tahun, Sayang (30 Desember 2026)</title>
+  <title>Segera Hadir — 30 Desember 2026</title>
 
   <!-- Open Graph Meta Tags untuk Preview WhatsApp / Sosial Media -->
   <!-- PENTING: Ganti URL og:image di bawah dengan URL Vercel asli kamu setelah deploy selesai -->
@@ -15,10 +15,13 @@
   <meta property="og:image" content="https://nama-project-kamu.vercel.app/images/foto1.jpg" />
   <meta name="theme-color" content="#FFF9F5" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Favicon Hati -->
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23FFF9F5' stroke='%23C8A26A' stroke-width='1.5'/%3E%3Cpath transform='translate(6.4 6.6) scale(0.8)' fill='%23C96B78' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
   <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Caveat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -402,15 +405,90 @@
     #progressBarFill {
       transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    /* Mode Terkunci (Countdown sebelum 30 Desember 2026 00.00 WIB) */
+    body.is-locked header,
+    body.is-locked #appMain {
+      display: none !important;
+    }
+
+    body:not(.is-locked) #lockScreen {
+      display: none !important;
+    }
+
+    .countdown-num {
+      font-variant-numeric: tabular-nums;
+    }
   </style>
 </head>
 
-<body class="paper-bg min-h-screen flex flex-col antialiased selection:bg-blush selection:text-plum">
+<body class="paper-bg is-locked min-h-screen flex flex-col antialiased selection:bg-blush selection:text-plum">
 
-  <!-- Canvas Kelopak & Sparkle Halus (aktif di halaman Beranda) -->
+  <!-- Canvas Kelopak & Sparkle Halus (aktif di halaman Beranda & layar kunci) -->
   <canvas id="petalsCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
-  <!-- Canvas Konfeti Perayaan (global saat tiup lilin / klaim kupon) -->
+  <!-- Canvas Konfeti Perayaan (global saat unlock live / tiup lilin / klaim kupon) -->
   <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- LAYAR KUNCI HITUNG MUNDUR (TAMPIL SEBELUM 30 DESEMBER 2026 00.00 WIB) -->
+  <section id="lockScreen" aria-label="Hitung mundur kejutan ulang tahun"
+    class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-10 text-center">
+    <div
+      class="w-full max-w-md rounded-3xl bg-white/90 backdrop-blur border border-gold/35 shadow-editorial p-6 sm:p-10">
+
+      <!-- Ikon Gembok Minimalis -->
+      <div
+        class="w-14 h-14 mx-auto mb-5 rounded-full bg-blush border border-gold/40 flex items-center justify-center text-rose-dusty shadow-sm float-gentle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+      </div>
+
+      <span id="lockBadgeEl"
+        class="inline-flex items-center gap-2 rounded-full bg-blush/90 border border-gold/35 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-rose-dusty mb-4">
+        Kejutan Terkunci
+      </span>
+
+      <h1 id="lockTitleEl" class="font-serif text-3xl sm:text-4xl font-semibold text-plum leading-tight mb-3">
+        Tunggu Sebentar Lagi, Ya
+      </h1>
+
+      <p id="lockSubtitleEl" class="text-sm text-plum-soft leading-relaxed mb-7">
+        Halaman spesial ini baru bisa dibuka tepat tanggal 30 Desember 2026 pukul 00.00 WIB.
+      </p>
+
+      <!-- Kotak Hitung Mundur -->
+      <div class="grid grid-cols-4 gap-2 sm:gap-3 mb-7">
+        <div class="rounded-2xl bg-ivory border border-gold/35 py-3.5 px-1 sm:py-4 sm:px-2 shadow-sm">
+          <span id="cdDays"
+            class="countdown-num block font-serif text-2xl sm:text-3xl font-semibold text-plum leading-none">00</span>
+          <span
+            class="block text-[10px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-gold-deep mt-1.5">Hari</span>
+        </div>
+        <div class="rounded-2xl bg-ivory border border-gold/35 py-3.5 px-1 sm:py-4 sm:px-2 shadow-sm">
+          <span id="cdHours"
+            class="countdown-num block font-serif text-2xl sm:text-3xl font-semibold text-plum leading-none">00</span>
+          <span
+            class="block text-[10px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-gold-deep mt-1.5">Jam</span>
+        </div>
+        <div class="rounded-2xl bg-ivory border border-gold/35 py-3.5 px-1 sm:py-4 sm:px-2 shadow-sm">
+          <span id="cdMinutes"
+            class="countdown-num block font-serif text-2xl sm:text-3xl font-semibold text-plum leading-none">00</span>
+          <span
+            class="block text-[10px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-gold-deep mt-1.5">Menit</span>
+        </div>
+        <div class="rounded-2xl bg-ivory border border-gold/35 py-3.5 px-1 sm:py-4 sm:px-2 shadow-sm">
+          <span id="cdSeconds"
+            class="countdown-num block font-serif text-2xl sm:text-3xl font-semibold text-plum leading-none">00</span>
+          <span
+            class="block text-[10px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-gold-deep mt-1.5">Detik</span>
+        </div>
+      </div>
+
+      <p id="lockDateEl" class="text-xs font-semibold text-gold-deep"></p>
+      <p id="lockFooterNoteEl" class="text-xs text-plum-muted mt-3 leading-relaxed"></p>
+    </div>
+  </section>
 
   <!-- HEADER MINIMALIS & STICKY -->
   <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-gold/25">
@@ -476,7 +554,7 @@
 
   <!-- Toast / Notifikasi Halus -->
   <div id="toast" role="status" aria-live="polite"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-400 max-w-[92vw]">
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-[92vw]">
     <div
       class="rounded-2xl bg-plum text-ivory px-5 py-3 shadow-editorial border border-gold/45 flex items-center gap-2.5 text-sm">
       <span class="text-gold-light shrink-0">✦</span>
@@ -971,6 +1049,14 @@
       dateLabel: "30 Desember 2026",
       partnerName: "Sayang",
       senderName: "Fickry",
+// unlockAt: new Date(Date.now() + 10000).toISOString(),
+      // === 1B. KUNCI HITUNG MUNDUR (WIB / +07:00) ===
+      // Untuk tes tampilan terbuka sementara, ubah ke tanggal lalu (misal "2026-12-20T00:00:00+07:00")
+      unlockAt: "2026-12-30T00:00:00+07:00",
+      lockBadge: "Kejutan Terkunci",
+      lockTitle: "Tunggu Sebentar Lagi, Ya",
+      lockSubtitle: "Halaman spesial ini baru bisa dibuka tepat tanggal 30 Desember 2026 pukul 00.00 WIB.",
+      lockFooterNote: "Simpan link ini, lalu buka lagi saat hitung mundurnya habis.",
 
       // === 2. HALAMAN 1: BERANDA ===
       heroWelcome:
@@ -1330,6 +1416,7 @@
       }
 
       function syncFromHash() {
+        if (document.body.classList.contains('is-locked')) return;
         const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
         const valid = PAGES.some((p) => p.id === raw) ? raw : 'beranda';
         renderPage(valid, false);
@@ -1340,6 +1427,7 @@
 
       // Shortcut Keyboard ArrowLeft / ArrowRight untuk pindah halaman (ketika modal tertutup)
       document.addEventListener('keydown', (e) => {
+        if (document.body.classList.contains('is-locked')) return;
         const lightboxOpen = !document.getElementById('lightboxModal').classList.contains('hidden');
         const couponModalOpen = !document.getElementById('couponModal').classList.contains('hidden');
         if (lightboxOpen || couponModalOpen) return;
@@ -1808,7 +1896,7 @@
       renderCoupons();
 
       // =======================================================================
-      // 8. CANVAS KELOPAK (HALAMAN BERANDA) & KONFETI PERAYAAN
+      // 8. CANVAS KELOPAK (HALAMAN BERANDA & LOCK SCREEN) & KONFETI PERAYAAN
       // =======================================================================
       const petalsCanvas = document.getElementById('petalsCanvas');
       const pCtx = petalsCanvas.getContext('2d');
@@ -2018,8 +2106,66 @@
         }
       });
 
-      // Inisialisasi halaman pertama sesuai hash URL
-      syncFromHash();
+      // =======================================================================
+      // 10. KUNCI HITUNG MUNDUR (AUTO-UNLOCK TEPAT 30 DESEMBER 2026 00.00 WIB)
+      // =======================================================================
+      document.getElementById('lockBadgeEl').textContent = CONFIG.lockBadge;
+      document.getElementById('lockTitleEl').textContent = CONFIG.lockTitle;
+      document.getElementById('lockSubtitleEl').textContent = CONFIG.lockSubtitle;
+      document.getElementById('lockDateEl').textContent = `✦ Terbuka pada ${CONFIG.dateLabel} • 00.00 WIB ✦`;
+      document.getElementById('lockFooterNoteEl').textContent = CONFIG.lockFooterNote;
+
+      const parsedUnlock = Date.parse(CONFIG.unlockAt);
+      const unlockTime = Number.isNaN(parsedUnlock)
+        ? Date.UTC(2026, 11, 29, 17, 0, 0) // Fallback pasti: 30 Des 2026 00.00 WIB (bulan 11 = Des)
+        : parsedUnlock;
+
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      let countdownTimer = null;
+
+      function unlockSite(celebrate) {
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+        }
+        document.body.classList.remove('is-locked');
+        syncFromHash();
+        if (celebrate) {
+          launchConfetti(120);
+          showToast('Waktunya tiba! Selamat ulang tahun ♥');
+        }
+      }
+
+      function tickCountdown(fromInterval) {
+        const diff = unlockTime - Date.now();
+        if (diff <= 0) {
+          unlockSite(fromInterval);
+          return;
+        }
+        document.title = `Segera Hadir — ${CONFIG.dateLabel}`;
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMinutes.textContent = String(minutes).padStart(2, '0');
+        cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      tickCountdown(false);
+      if (document.body.classList.contains('is-locked')) {
+        countdownTimer = setInterval(() => tickCountdown(true), 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && document.body.classList.contains('is-locked')) {
+            tickCountdown(true);
+          }
+        });
+      }
     })();
   </script>
 </body>
